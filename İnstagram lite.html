@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Instagram'da Oturum Aç</title>
+  <!-- Google Fonts - Roboto (Instagram benzeri font) -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (ücretsiz ikon seti) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fafafa;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Ana konteyner - Instagram mobil/web uyumu */
+    .login-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    /* Ana kutu (beyaz zemin) */
+    .login-card {
+      background-color: #ffffff;
+      border: 1px solid #dbdbdb;
+      border-radius: 1px;
+      padding: 40px 30px 30px 30px;
+      margin-bottom: 10px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Instagram logosu - Büyütülmüş ve orijinal font'a yakın */
+    .instagram-logo {
+      margin-bottom: 35px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    /* Daha büyük ve etkileyici logo için font boyutunu artırdım */
+    .instagram-logo-text {
+      font-family: 'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #262626 0%, #262626 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: #262626;
+      text-decoration: none;
+      position: relative;
+      display: inline-block;
+    }
+    
+    /* İnstagram ikonu (kamera) ekleyerek daha zengin durmasını sağladım, ama isteğe bağlı */
+    /* Orijinal sadelik için sadece metin büyük ve bold */
+    
+    /* Alternatif olarak eğer SVG'de text kullanıyorsak onu da büyüttüm */
+    .instagram-logo svg {
+      width: 210px;
+      height: auto;
+    }
+
+    /* Form alanları */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Input grupları */
+    .input-group {
+      width: 100%;
+      position: relative;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 9px 8px 7px 8px;
+      background: #fafafa;
+      border: 1px solid #dbdbdb;
+      border-radius: 3px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border 0.1s ease;
+      color: #262626;
+    }
+
+    .input-group input:focus {
+      border-color: #a8a8a8;
+    }
+
+    .input-group input::placeholder {
+      color: #8e8e8e;
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    /* Giriş butonu */
+    .login-button {
+      background-color: #0095f6;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 16px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: background-color 0.1s ease;
+      font-family: inherit;
+    }
+
+    .login-button:hover {
+      background-color: #1877f2;
+    }
+
+    .login-button:active {
+      background-color: #0077e6;
+    }
+
+    /* Şifremi unuttum? */
+    .forgot-password {
+      margin-top: 18px;
+      font-size: 12px;
+    }
+    .forgot-password a {
+      color: #00376b;
+      text-decoration: none;
+      font-size: 12px;
+      line-height: 14px;
+    }
+    .forgot-password a:hover {
+      text-decoration: underline;
+    }
+
+    /* Alt kısım: Yeni hesap oluştur */
+    .signup-card {
+      background-color: #ffffff;
+      border: 1px solid #dbdbdb;
+      border-radius: 1px;
+      padding: 20px 0;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .signup-card p {
+      font-size: 14px;
+      color: #262626;
+    }
+    .signup-card a {
+      color: #0095f6;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .signup-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Meta alt bilgisi */
+    .meta-footer {
+      text-align: center;
+      font-size: 13px;
+      color: #8e8e8e;
+      margin-top: 6px;
+    }
+    .meta-footer span {
+      letter-spacing: 0.2px;
+      font-weight: 400;
+    }
+
+    /* Responsive dokunuşlar */
+    @media (max-width: 450px) {
+      .login-card {
+        padding: 30px 20px 25px 20px;
+      }
+      .instagram-logo-text {
+        font-size: 48px;
+      }
+      .instagram-logo svg {
+        width: 180px;
+      }
+    }
+    
+    @media (max-width: 380px) {
+      .instagram-logo-text {
+        font-size: 42px;
+      }
+    }
+
+    /* 'Şifreni mi unuttun?' yazısı için küçük düzenleme */
+    .forgot-link {
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+<div class="login-container">
+  <!-- Ana giriş kartı -->
+  <div class="login-card">
+    <!-- Instagram Logosu - BÜYÜTÜLMÜŞ versiyon -->
+    <div class="instagram-logo">
+      <!-- Özel büyük font ile Instagram yazısı -->
+      <div class="instagram-logo-text">Instagram</div>
+    </div>
+
+    <!-- Giriş Formu -->
+    <form class="login-form" id="loginForm" action="#" method="post">
+      <div class="input-group">
+        <input type="text" id="username" name="username" placeholder="Kullanıcı adı, e-posta veya cep numarası" autocomplete="username">
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" name="password" placeholder="Şifre" autocomplete="current-password">
+      </div>
+      <button type="submit" class="login-button" id="loginBtn">Giriş yap</button>
+      <div class="forgot-password">
+        <a href="#" class="forgot-link" id="forgotPasswordLink">Şifreni mi unuttun?</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Yeni hesap oluştur kartı (tıpa tıp görseldeki gibi) -->
+  <div class="signup-card" id="signupCard">
+    <p><a href="#" id="createAccountLink" style="font-weight:600;">Yeni hesap oluştur</a></p>
+  </div>
+
+  <!-- Meta altbilgisi (görseldeki gibi) -->
+  <div class="meta-footer">
+    <span>Meta</span>
+  </div>
+</div>
+
+<!-- Etkileşim scripti (sayfa yenilenmesini engeller, demo çalışır) -->
+<script>
+  (function initInteractions() {
+    // Form submit işlemini engelle
+    const form = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const usernameVal = usernameInput ? usernameInput.value.trim() : '';
+        const passwordVal = passwordInput ? passwordInput.value : '';
+        if (usernameVal === '' || passwordVal === '') {
+          console.log('Demo: Lütfen kullanıcı adı ve şifre giriniz');
+        } else {
+          console.log(`Demo giriş denemesi - Kullanıcı: ${usernameVal}`);
+        }
+      });
+    }
+    
+    // "Şifreni mi unuttun?" bağlantısı
+    const forgotLink = document.getElementById('forgotPasswordLink');
+    if (forgotLink) {
+      forgotLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        console.log('Şifremi unuttum - demo sayfası');
+      });
+    }
+    
+    // "Yeni hesap oluştur" bağlantısı
+    const createAccountLink = document.getElementById('createAccountLink');
+    if (createAccountLink) {
+      createAccountLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        console.log('Yeni hesap oluştur tıklandı - demo');
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
